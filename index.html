@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -71,11 +71,11 @@
   --ink-2: #4E4840;
   --ink-3: #6E675D;
   --line: #E3DCD2;
-  --accent: #A03A1E;
-  --accent-hover: #7E2C15;
-  --accent-soft: #F7E9E1;
-  --on-accent: #FFFDFA;
-  --focus: #A03A1E;
+  --accent: #8A6A1F;
+  --accent-hover: #6E5417;
+  --accent-soft: #F5EDD8;
+  --on-accent: #FFFDF7;
+  --focus: #8A6A1F;
 
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -102,17 +102,17 @@
 }
 
 [data-theme="dark"] {
-  --bg: #141210;
-  --surface: #1D1A16;
-  --ink: #F6F1E9;
-  --ink-2: #C9C1B5;
-  --ink-3: #A09689;
-  --line: #322C25;
-  --accent: #EE9A72;
-  --accent-hover: #F6B294;
-  --accent-soft: #2A1C14;
-  --on-accent: #191410;
-  --focus: #EE9A72;
+  --bg: #0B0A09;
+  --surface: #16130E;
+  --ink: #F8F3E7;
+  --ink-2: #D2C7B2;
+  --ink-3: #A79B85;
+  --line: #2B2519;
+  --accent: #D9B44A;
+  --accent-hover: #EBCE72;
+  --accent-soft: #221B0D;
+  --on-accent: #14100A;
+  --focus: #EBCE72;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -624,6 +624,9 @@ figcaption { margin-top: 0.7rem; font-size: var(--step--1); color: var(--ink-3);
 
 /* Arabic type -------------------------------------------------- */
 html[lang="ar"] body { font-family: var(--ar); line-height: 1.95; font-size: 1.04em; }
+/* The Naskh strokes thin out on the light background, so a hair of stroke keeps
+   the Arabic text crisp without making it look bold. */
+html[lang="ar"]:not([data-theme="dark"]) body { -webkit-text-stroke: 0.3px currentColor; }
 html[lang="ar"] h1,
 html[lang="ar"] h2,
 html[lang="ar"] h3,
@@ -1583,7 +1586,7 @@ html[data-route="marketing"] [data-only="training"] { display: none !important; 
 <style>
 .clients{border-block:1px solid var(--line);padding-block:clamp(1.2rem,2.6vw,2rem);background:var(--bg,transparent)}
 .clients-head{margin:0 0 .9rem;font-size:var(--step--1);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3,#7a746c)}
-.wm-strip{overflow:hidden;padding-block:.2rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.wm-strip{overflow:hidden;direction:ltr;padding-block:.2rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .wm-track{display:flex;width:max-content;animation:wmScroll calc(var(--cl-dur,110s) * 0.72) linear infinite}
 .wm-strip:hover .wm-track,.wm-strip:focus-within .wm-track{animation-play-state:paused}
 .wm-half{display:flex;flex:none}
@@ -1592,7 +1595,7 @@ html[data-route="marketing"] [data-only="training"] { display: none !important; 
 @keyframes wmScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .brand .brand-mark{width:2.15rem;height:auto;flex:none;display:block}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .brand-mark{filter:invert(1) hue-rotate(180deg)}}
-:root[data-theme="dark"] .brand-mark{filter:invert(1) hue-rotate(180deg)}
+:root[data-theme="dark"] .brand-mark{filter:invert(1) sepia(1) saturate(2.4) hue-rotate(3deg) brightness(1.02)}
 @media (max-width:560px){.wm-logo{height:62px;padding:.4rem .6rem;margin-inline-end:.7rem;border-radius:10px}}
 @media (prefers-reduced-motion:reduce){.wm-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.wm-half{flex-wrap:wrap;justify-content:center}.wm-half[aria-hidden="true"]{display:none}}
 </style>
