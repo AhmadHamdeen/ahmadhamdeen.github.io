@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,7 +29,7 @@
 (function () {
   var d = document.documentElement;
   try {
-    var t = localStorage.getItem('ah-theme');
+    var t = localStorage.getItem('ah-theme-v2');
     if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
     var r = (location.hash || '').replace('#', '');
     if (r !== 'training' && r !== 'marketing') {
@@ -3374,7 +3374,7 @@ main,footer{position:relative;z-index:1;}
     themeBtn.addEventListener('click', function () {
       var next = currentTheme() === 'light' ? 'dark' : 'light';
       root.setAttribute('data-theme', next);
-      try { localStorage.setItem('ah-theme', next); } catch (e) {}
+      try { localStorage.setItem('ah-theme-v2', next); } catch (e) {}
       paintTheme();
     });
   }
