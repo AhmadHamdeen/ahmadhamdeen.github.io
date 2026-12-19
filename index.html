@@ -1614,16 +1614,19 @@ figure.receipt:hover img,figure.shot:hover img{filter:brightness(1.02);}
   .pframe{font-size:clamp(.4rem,2.1vw,.5rem);letter-spacing:.14em;}
 }
 .hero-side{gap:2.1rem;}
-/* ---- Rising arrows in the background ---- */
+/* ---- Meteors in the background ---- */
 .sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;}
-.sky span{position:absolute;left:var(--x);bottom:-20vh;color:var(--accent);opacity:0;
-  animation:skyRise var(--t,26s) linear var(--d,0s) infinite;will-change:transform,opacity;}
-.sky svg{display:block;width:var(--w,10px);height:var(--h,56px);filter:drop-shadow(0 0 5px rgba(160,58,30,.30));}
-@keyframes skyRise{
-  0%{transform:translate3d(0,12vh,0);opacity:0;}
-  14%{opacity:var(--o,.15);}
-  82%{opacity:var(--o,.15);}
-  100%{transform:translate3d(9vw,-130vh,0);opacity:0;}
+.sky span{position:absolute;left:var(--x);top:var(--y);width:var(--l,150px);height:2px;color:var(--accent);opacity:0;
+  background:linear-gradient(90deg,rgba(0,0,0,0) 0%,currentColor 62%,currentColor 100%);
+  border-radius:2px;transform:rotate(-45deg);transform-origin:100% 50%;filter:blur(.4px);
+  animation:meteor var(--t,12s) linear var(--d,0s) infinite;will-change:transform,opacity;}
+.sky span::after{content:"";position:absolute;right:0;top:50%;width:4px;height:4px;margin:-2px -1.5px 0 0;border-radius:50%;
+  background:currentColor;box-shadow:0 0 5px 1px currentColor,0 0 14px 2px currentColor;}
+@keyframes meteor{
+  0%{opacity:0;transform:translate3d(0,0,0) rotate(-45deg);}
+  7%{opacity:var(--o,.45);}
+  27%{opacity:0;transform:translate3d(var(--m,160px),calc(var(--m,160px) * -1),0) rotate(-45deg);}
+  100%{opacity:0;transform:translate3d(var(--m,160px),calc(var(--m,160px) * -1),0) rotate(-45deg);}
 }
 [data-theme="dark"] .pframe{color:#EE9770;text-shadow:0 0 7px rgba(238,151,112,.55),0 0 18px rgba(238,151,112,.32),0 0 36px rgba(238,151,112,.16);}
 [data-theme="dark"] .portrait::before,[data-theme="dark"] .portrait::after{background:linear-gradient(to bottom,rgba(238,151,112,0),rgba(238,151,112,.42) 16%,rgba(238,151,112,.42) 84%,rgba(238,151,112,0));}
@@ -1636,7 +1639,7 @@ main,footer{position:relative;z-index:1;}
 }
 </style>
 </head>
-<body><div class="sky" aria-hidden="true"><span style="--x:3%;--t:20s;--d:0.0s;--w:8px;--h:46px;--o:0.15"><svg viewBox="0 0 12 60" aria-hidden="true" focusable="false"><path d="M6 58V7M1.6 11.6 6 6.4l4.4 5.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="--x:11%;--t:23s;--d:4.3s;--w:10px;--h:53px;--o:0.20"><svg viewBox="0 0 12 60" aria-hidden="true" focusable="false"><path d="M6 58V7M1.6 11.6 6 6.4l4.4 5.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="--x:19%;--t:26s;--d:8.6s;--w:12px;--h:60px;--o:0.26"><svg viewBox="0 0 12 60" aria-hidden="true" focusable="false"><path d="M6 58V7M1.6 11.6 6 6.4l4.4 5.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="--x:28%;--t:29s;--d:12.9s;--w:8px;--h:67px;--o:0.30"><svg viewBox="0 0 12 60" aria-hidden="true" focusable="false"><path d="M6 58V7M1.6 11.6 6 6.4l4.4 5.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="--x:36%;--t:32s;--d:17.2s;--w:10px;--h:46px;--o:0.15"><svg viewBox="0 0 12 60" aria-hidden="true" focusable="false"><path d="M6 58V7M1.6 11.6 6 6.4l4.4 5.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="--x:45%;--t:20s;--d:21.5s;--w:12px;--h:53px;--o:0.20"><svg viewBox="0 0 12 60" aria-hidden="true" focusable="false"><path d="M6 58V7M1.6 11.6 6 6.4l4.4 5.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="--x:54%;--t:23s;--d:2.8s;--w:8px;--h:60px;--o:0.26"><svg viewBox="0 0 12 60" aria-hidden="true" focusable="false"><path d="M6 58V7M1.6 11.6 6 6.4l4.4 5.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="--x:62%;--t:26s;--d:7.1s;--w:10px;--h:67px;--o:0.30"><svg viewBox="0 0 12 60" aria-hidden="true" focusable="false"><path d="M6 58V7M1.6 11.6 6 6.4l4.4 5.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="--x:71%;--t:29s;--d:11.4s;--w:12px;--h:46px;--o:0.15"><svg viewBox="0 0 12 60" aria-hidden="true" focusable="false"><path d="M6 58V7M1.6 11.6 6 6.4l4.4 5.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="--x:79%;--t:32s;--d:15.7s;--w:8px;--h:53px;--o:0.20"><svg viewBox="0 0 12 60" aria-hidden="true" focusable="false"><path d="M6 58V7M1.6 11.6 6 6.4l4.4 5.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="--x:88%;--t:20s;--d:20.0s;--w:10px;--h:60px;--o:0.26"><svg viewBox="0 0 12 60" aria-hidden="true" focusable="false"><path d="M6 58V7M1.6 11.6 6 6.4l4.4 5.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="--x:95%;--t:23s;--d:1.3s;--w:12px;--h:67px;--o:0.30"><svg viewBox="0 0 12 60" aria-hidden="true" focusable="false"><path d="M6 58V7M1.6 11.6 6 6.4l4.4 5.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<body><div class="sky" aria-hidden="true"><span style="--x:1.3%;--y:15.0%;--l:110px;--o:0.32;--t:10s;--d:3.66s;--m:130px"></span><span style="--x:11.0%;--y:20.5%;--l:110px;--o:0.43;--t:10s;--d:2.41s;--m:220px"></span><span style="--x:15.0%;--y:50.6%;--l:130px;--o:0.49;--t:9s;--d:5.19s;--m:220px"></span><span style="--x:22.4%;--y:21.0%;--l:190px;--o:0.56;--t:13s;--d:5.45s;--m:130px"></span><span style="--x:31.8%;--y:50.2%;--l:130px;--o:0.33;--t:12s;--d:4.47s;--m:130px"></span><span style="--x:39.2%;--y:55.2%;--l:170px;--o:0.5;--t:15s;--d:11.66s;--m:220px"></span><span style="--x:46.6%;--y:41.0%;--l:150px;--o:0.37;--t:11s;--d:7.69s;--m:160px"></span><span style="--x:52.0%;--y:27.8%;--l:170px;--o:0.56;--t:16s;--d:4.61s;--m:130px"></span><span style="--x:59.5%;--y:38.0%;--l:150px;--o:0.35;--t:16s;--d:6.75s;--m:130px"></span><span style="--x:69.5%;--y:51.3%;--l:150px;--o:0.4;--t:14s;--d:8.32s;--m:220px"></span><span style="--x:74.1%;--y:10.0%;--l:150px;--o:0.44;--t:10s;--d:0.61s;--m:190px"></span><span style="--x:83.8%;--y:87.4%;--l:170px;--o:0.39;--t:15s;--d:13.31s;--m:190px"></span><span style="--x:88.7%;--y:41.7%;--l:130px;--o:0.48;--t:16s;--d:0.94s;--m:190px"></span><span style="--x:96.5%;--y:23.3%;--l:170px;--o:0.58;--t:16s;--d:1.29s;--m:220px"></span></div>
 <a class="skip" href="#main"><span class="en">Skip to content</span><span class="ar" lang="ar">تجاوز إلى المحتوى</span></a>
 
 <header class="site-header">
