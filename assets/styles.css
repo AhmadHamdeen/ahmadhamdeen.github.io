@@ -315,6 +315,9 @@ textarea{min-height:96px;resize:vertical}
 .marquee:focus-within .marquee-track{animation-play-state:paused}
 .marquee-group{display:flex;align-items:center;gap:10px;padding-inline-end:10px}
 .marquee--logos .marquee-group{gap:30px;padding-inline-end:30px}
+/* A second logo row moves the other way; its duplicate group keeps the loop seamless. */
+.marquee--logos-reverse{margin-top:8px}
+.marquee--logos-reverse .marquee-track{animation-direction:reverse}
 @media (min-width:900px){.marquee--logos .marquee-group{gap:46px;padding-inline-end:46px}}
 @keyframes marquee-scroll{
  from{transform:translate3d(0,0,0)}
