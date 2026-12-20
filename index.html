@@ -774,38 +774,7 @@
             <div class="reviews-block">
         <h3 class="reviews-title">تقييمات العملاء</h3>
         <div class="reviews-list" id="reviews-list"></div>
-        <div class="form-wrap">
-        <form class="form review-form" id="review-form">
-          <h4 class="review-form-title">ابعت تقييمك</h4>
-          <div class="field field--full">
-            <label for="rv-name">الاسم</label>
-            <input id="rv-name" name="name" type="text" autocomplete="name" required>
-          </div>
-          <div class="field field--full">
-            <label for="rv-role">الدور أو الشركة (اختياري)</label>
-            <input id="rv-role" name="role" type="text" autocomplete="organization">
-          </div>
-          <fieldset class="field field--full stars-field">
-          <legend>تقييمك</legend>
-          <div class="stars-input">
-          <label><input type="radio" name="rating" value="5" checked><span>★★★★★</span></label>
-          <label><input type="radio" name="rating" value="4"><span>★★★★</span></label>
-          <label><input type="radio" name="rating" value="3"><span>★★★</span></label>
-          <label><input type="radio" name="rating" value="2"><span>★★</span></label>
-          <label><input type="radio" name="rating" value="1"><span>★</span></label>
-          </div>
-        </fieldset>
-          <div class="field field--full">
-            <label for="rv-text">التقييم</label>
-            <textarea id="rv-text" name="review" rows="4" placeholder="اكتب تجربتك معايا في سطرين" required></textarea>
-          </div>
-          <div class="field field--full">
-            <button class="btn btn-primary btn-block" type="submit">ابعت التقييم على واتساب</button>
-            <p class="form-status" role="status"></p>
-            <p class="form-note">لو واتساب مش متاح، <a class="link" href="mailto:ahmed_hamdeen@hotmail.com">ابعته بالإيميل</a>.</p>
-          </div>
-        </form>
-        </div>
+        
       </div>
       <script type="application/json" id="reviews-data">[]</script>
       <script data-reviews="render">
@@ -822,30 +791,7 @@
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]; }); }
 })();
       </script>
-      <script data-reviews="form">
-(function(){
-  var form=document.getElementById("review-form"); if(!form) return;
-  var WA="201017577555";
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    var status=form.querySelector(".form-status");
-    var data=new FormData(form);
-    var name=(data.get("name")||"").toString().trim();
-    var role=(data.get("role")||"").toString().trim();
-    var text=(data.get("review")||"").toString().trim();
-    var rating=(data.get("rating")||"").toString().trim();
-    if(!name||!text){ if(status) status.textContent="اكتب الاسم والتقييم."; return; }
-    var lines=["تقييم جديد - الموقع"];
-    lines.push("الاسم: "+name);
-    if(role) lines.push("الدور: "+role);
-    lines.push("النجوم: "+rating+"/5");
-    lines.push("النص: "+text);
-    var url="https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n"));
-    if(status) status.textContent="بنفتح واتساب بالرسالة الجاهزة…";
-    window.location.href=url;
-  });
-})();
-      </script>
+      
       <div class="cta-row"><a class="btn btn-primary" href="#request-company" data-request>اطلب جلسة تشخيص</a>
       </div>
     </div>
