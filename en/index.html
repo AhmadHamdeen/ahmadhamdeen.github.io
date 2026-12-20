@@ -1093,7 +1093,7 @@
         if(Math.abs(dx)<7) return;
         moved=true;el.classList.add('is-dragging');
       }
-      el.scrollLeft=startL-dx;
+      var rtl=getComputedStyle(el).direction==='rtl';el.scrollLeft=startL+(rtl?dx:-dx);
       if(e.cancelable) e.preventDefault();
     });
     function end(){ if(!down) return; down=false; el.classList.remove('is-dragging'); }
