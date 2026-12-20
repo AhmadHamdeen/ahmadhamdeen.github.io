@@ -428,16 +428,15 @@ html[data-theme="dark"] .logo{border-color:transparent}
  width:74px;flex:0 0 74px;height:52px;aspect-ratio:auto;opacity:.65;transition:opacity .25s ease}
 .marquee--logos .logo img{max-width:100%;max-height:100%;object-fit:contain}
 .marquee--logos .logo:hover,.marquee--logos .logo:focus-within{opacity:1}
-/* one logo language per theme: brand colours on the cream background,
-   white marks on the dark one. Never both at once. */
-html[data-theme="light"] .marquee--logos .logo--mono{display:none}
-html[data-theme="dark"] .marquee--logos .logo--tile{display:none}
-html[data-theme="dark"] .marquee--logos .logo--mono img{filter:none}
-/* two marks carry their own plate inside the artwork (TADAWI, Etamarna):
-   they read as light patches on the dark background, so they sit out the strip */
-.marquee--logos .logo:has(img[src*="wm-12"]),
-.marquee--logos .logo:has(img[src*="wm-18"]),
-.marquee--logos .logo:has(img[src*="wm-20"]){display:none}
+/* every logo carries two files: the brand colour version for the cream
+   background and a white mark for the dark one. Both rows show the same
+   brands in both themes, only the artwork changes. */
+html[data-theme="light"] .marquee--logos img.lg-w{display:none}
+html[data-theme="dark"] .marquee--logos img.lg-c{display:none}
+/* four marks are photo/colour plates whose white version can't be traced
+   cleanly (Labirdo, Atyab, Mazeeq, TADAWI): they keep their own artwork
+   in both themes rather than a white blob */
+html[data-theme="dark"] .marquee--logos .logo--plate img.lg-c{display:block}
 @media (min-width:900px){.marquee--logos .logo{width:96px;flex-basis:96px;height:64px}}
 
 
@@ -538,3 +537,14 @@ html[data-theme="dark"] .portrait-ring{--ring-glint:#FFF0C2}
   .work-card img{height:220px}
 }
 @media (prefers-reduced-motion:reduce){.work-strip{scroll-behavior:auto}}
+
+/* ---------- logo strip speed ----------
+   Each row travels at about 79 px/s, the speed of the older site.
+   half-track = items x (logo width + gap); duration = half-track / 79.
+   Row 1 = 56 creative clients, row 2 = the other 20. */
+.marquee--logos:not(.marquee--logos-reverse) .marquee-track{animation-duration:73.7s}
+.marquee--logos-reverse .marquee-track{animation-duration:26.3s}
+@media (min-width:900px){
+ .marquee--logos:not(.marquee--logos-reverse) .marquee-track{animation-duration:100.7s}
+ .marquee--logos-reverse .marquee-track{animation-duration:35.9s}
+}
