@@ -548,3 +548,8 @@ html[data-theme="dark"] .portrait-ring{--ring-glint:#FFF0C2}
  .marquee--logos:not(.marquee--logos-reverse) .marquee-track{animation-duration:100.7s}
  .marquee--logos-reverse .marquee-track{animation-duration:35.9s}
 }
+
+/* creative client marks: the artwork's alpha channel is the mask, filled with the theme ink */
+.marquee--logos .lg-m{display:block;width:100%;height:100%;background:var(--ink);
+ -webkit-mask-image:var(--m);-webkit-mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;
+ mask-image:var(--m);mask-position:center;mask-size:contain;mask-repeat:no-repeat}
