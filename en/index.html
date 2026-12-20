@@ -728,6 +728,78 @@
         </figure>
       </div>
       <p class="small" style="margin-top:14px">Quotes translated from Arabic; the originals are on the Khamsat profile.</p>
+            <div class="reviews-block">
+        <h3 class="reviews-title">Client reviews</h3>
+        <div class="reviews-list" id="reviews-list"></div>
+        <form class="form review-form" id="review-form">
+          <h4 class="review-form-title">Send your review</h4>
+          <div class="field">
+            <label for="rv-name">Name</label>
+            <input id="rv-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="rv-role">Role or company (optional)</label>
+            <input id="rv-role" name="role" type="text" autocomplete="organization">
+          </div>
+          <div class="field field--full">
+            <label>Your rating</label>
+            <div class="radios stars-input">
+              <label><input type="radio" name="rating" value="5" checked> ★★★★★</label>
+              <label><input type="radio" name="rating" value="4"> ★★★★</label>
+              <label><input type="radio" name="rating" value="3"> ★★★</label>
+              <label><input type="radio" name="rating" value="2"> ★★</label>
+              <label><input type="radio" name="rating" value="1"> ★</label>
+            </div>
+          </div>
+          <div class="field field--full">
+            <label for="rv-text">Review</label>
+            <textarea id="rv-text" name="review" rows="4" placeholder="Two lines about working together" required></textarea>
+          </div>
+          <div class="field field--full">
+            <button class="btn btn-primary btn-block" type="submit">Send the review on WhatsApp</button>
+            <p class="form-status" role="status"></p>
+            <p class="form-note">If WhatsApp is not available, <a class="link" href="mailto:ahmed_hamdeen@hotmail.com">send it by email</a>.</p>
+          </div>
+        </form>
+      </div>
+      <script type="application/json" id="reviews-data">[]</script>
+      <script data-reviews="render">
+(function(){
+  var el=document.getElementById("reviews-data"), list=document.getElementById("reviews-list");
+  if(!el||!list) return;
+  var items=[];
+  try{ items=JSON.parse(el.textContent.trim()||"[]"); }catch(e){ items=[]; }
+  if(!Array.isArray(items)||!items.length) return;
+  list.innerHTML=items.map(function(r){
+    var n=Math.max(1,Math.min(5,parseInt(r.stars,10)||5));
+    return '<figure class="review-card"><div class="review-head"><span class="review-name">'+esc(r.name||"")+'</span>'+(r.role?'<span class="review-role">'+esc(r.role)+"</span>":"")+'</div><div class="review-stars" aria-label="'+n+'/5">'+"★".repeat(n)+"☆".repeat(5-n)+'</div><blockquote class="review-text">'+esc(r.text||"")+"</blockquote></figure>";
+  }).join("");
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]; }); }
+})();
+      </script>
+      <script data-reviews="form">
+(function(){
+  var form=document.getElementById("review-form"); if(!form) return;
+  var WA="201017577555";
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var status=form.querySelector(".form-status");
+    var data=new FormData(form);
+    var name=(data.get("name")||"").toString().trim();
+    var role=(data.get("role")||"").toString().trim();
+    var text=(data.get("review")||"").toString().trim();
+    var rating=(data.get("rating")||"").toString().trim();
+    if(!name||!text){ if(status) status.textContent="Add your name and a rating."; return; }
+    var lines=["New review - website","Name": "+name];
+    if(role) lines.push("Role": "+role);
+    lines.push("Rating": "+rating+"/5");
+    lines.push("Review":\n"+text);
+    var url="https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n"));
+    if(status) status.textContent="Opening WhatsApp with the ready message…";
+    window.location.href=url;
+  });
+})();
+      </script>
       <div class="cta-row"><a class="btn btn-primary" href="#request-company" data-request>Book a diagnosis session</a>
       <a class="link" href="https://wa.me/201017577555?text=We%20worked%20together%20-%20I%27d%20like%20to%20send%20a%20review" target="_blank" rel="noopener">Worked with me? Send a review</a></div>
     </div>
