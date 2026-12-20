@@ -774,26 +774,27 @@
             <div class="reviews-block">
         <h3 class="reviews-title">تقييمات العملاء</h3>
         <div class="reviews-list" id="reviews-list"></div>
+        <div class="form-wrap">
         <form class="form review-form" id="review-form">
           <h4 class="review-form-title">ابعت تقييمك</h4>
-          <div class="field">
+          <div class="field field--full">
             <label for="rv-name">الاسم</label>
             <input id="rv-name" name="name" type="text" autocomplete="name" required>
           </div>
-          <div class="field">
+          <div class="field field--full">
             <label for="rv-role">الدور أو الشركة (اختياري)</label>
             <input id="rv-role" name="role" type="text" autocomplete="organization">
           </div>
-          <div class="field field--full">
-            <label>تقييمك</label>
-            <div class="radios stars-input">
-              <label><input type="radio" name="rating" value="5" checked> ★★★★★</label>
-              <label><input type="radio" name="rating" value="4"> ★★★★</label>
-              <label><input type="radio" name="rating" value="3"> ★★★</label>
-              <label><input type="radio" name="rating" value="2"> ★★</label>
-              <label><input type="radio" name="rating" value="1"> ★</label>
-            </div>
+          <fieldset class="field field--full stars-field">
+          <legend>تقييمك</legend>
+          <div class="stars-input">
+          <label><input type="radio" name="rating" value="5" checked><span>★★★★★</span></label>
+          <label><input type="radio" name="rating" value="4"><span>★★★★</span></label>
+          <label><input type="radio" name="rating" value="3"><span>★★★</span></label>
+          <label><input type="radio" name="rating" value="2"><span>★★</span></label>
+          <label><input type="radio" name="rating" value="1"><span>★</span></label>
           </div>
+        </fieldset>
           <div class="field field--full">
             <label for="rv-text">التقييم</label>
             <textarea id="rv-text" name="review" rows="4" placeholder="اكتب تجربتك معايا في سطرين" required></textarea>
@@ -804,6 +805,7 @@
             <p class="form-note">لو واتساب مش متاح، <a class="link" href="mailto:ahmed_hamdeen@hotmail.com">ابعته بالإيميل</a>.</p>
           </div>
         </form>
+        </div>
       </div>
       <script type="application/json" id="reviews-data">[]</script>
       <script data-reviews="render">
@@ -845,7 +847,7 @@
 })();
       </script>
       <div class="cta-row"><a class="btn btn-primary" href="#request-company" data-request>اطلب جلسة تشخيص</a>
-      <a class="link" href="https://wa.me/201017577555?text=%D8%A7%D8%B4%D8%AA%D8%BA%D9%84%D9%86%D8%A7%20%D9%85%D8%B9%20%D8%A8%D8%B9%D8%B6%D8%9F%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%A8%D8%B9%D8%AA%20%D8%B1%D8%A3%D9%8A%D9%8A" target="_blank" rel="noopener">اشتغلنا مع بعض؟ ابعت رأيك</a></div>
+      </div>
     </div>
   </section>
 
