@@ -1003,20 +1003,26 @@
     var down=false,startX=0,startL=0,moved=false;
     el.addEventListener('pointerdown',function(e){
       if(e.pointerType==='touch') return;
-      down=true;moved=false;startX=e.clientX;startL=el.scrollLeft;el.classList.add('is-dragging');
-      try{el.setPointerCapture(e.pointerId);}catch(err){}
-      e.preventDefault();
+      down=true;moved=false;startX=e.clientX;startL=el.scrollLeft;
     });
     el.addEventListener('pointermove',function(e){
-      if(!down)return;
-      if(Math.abs(e.clientX-startX)>6) moved=true;
-      el.scrollLeft=startL-(e.clientX-startX);
+      if(!down) return;
+      var dx=e.clientX-startX;
+      if(!moved){
+        if(Math.abs(dx)<7) return;
+        moved=true;el.classList.add('is-dragging');
+      }
+      el.scrollLeft=startL-dx;
+      if(e.cancelable) e.preventDefault();
     });
-    function end(){ if(!down)return; down=false; el.classList.remove('is-dragging'); }
-    el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('pointerleave',end);
+    function end(){ if(!down) return; down=false; el.classList.remove('is-dragging'); }
+    window.addEventListener('pointerup',end);
+    el.addEventListener('pointercancel',end);
+    el.addEventListener('pointerleave',function(){ if(!moved) end(); });
     el.addEventListener('click',function(e){
       if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; }
     },true);
+    el.addEventListener('dragstart',function(e){ e.preventDefault(); });
   });
 })();
 </script>
