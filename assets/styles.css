@@ -438,7 +438,7 @@ html[data-theme="dark"] .marquee--logos .logo--mono img{filter:none}
 
 
 /* marquees: CSS auto-scroll + drag via margin (no transform conflict) */
-.marquee{overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.marquee{direction:ltr;overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
 .marquee.is-dragging{cursor:grabbing}
 .marquee-track{will-change:transform}
 
