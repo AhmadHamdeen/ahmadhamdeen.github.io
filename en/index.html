@@ -1047,7 +1047,7 @@
     });
     mq.addEventListener('pointermove', function(e){
       if(!dragging) return;
-      track.style.marginLeft = (startM - (e.clientX - startX)) + 'px';
+      track.style.marginLeft = (startM + (e.clientX - startX)) + 'px';
       if(e.pointerType!=='touch') e.preventDefault();
     });
     function endDrag(){
