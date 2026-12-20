@@ -554,3 +554,7 @@ html[data-theme="dark"] .portrait-ring{--ring-glint:#FFF0C2}
  background-position:center;background-size:contain;background-repeat:no-repeat}
 html[data-theme="light"] .marquee--logos .lg-m{filter:brightness(0)}
 html[data-theme="dark"] .marquee--logos .lg-m{filter:none}
+
+/* brand mark: a hairline stroke that follows the mark's own outline, and header breathing room on phones */
+.brand .mark.brand-logo{filter:drop-shadow(0 0 .5px var(--gold)) drop-shadow(0 0 .5px var(--gold))}
+@media (max-width:520px){.site-header .nav{padding-inline:10px}}
