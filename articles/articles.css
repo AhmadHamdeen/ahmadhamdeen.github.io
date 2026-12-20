@@ -441,6 +441,22 @@ a:hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
   .tools { flex: none; margin-inline-start: 0; }
   .tool { padding: 0.35rem 0.45rem; }
 }
+/* Phones: give the nav its own full-width row, the same way the main page does,
+   so every link stays whole instead of scrolling sideways in a single row. */
+@media (max-width: 30rem) {
+  .header-inner { flex-wrap: wrap; }
+  .nav {
+    order: 3;
+    flex: 1 1 100%;
+    width: 100%;
+    margin-inline-start: 0;
+    gap: 1.1rem;
+    padding-block: 0.35rem 0.1rem;
+    border-top: 1px solid var(--line);
+  }
+  .tools { margin-inline-start: auto; }
+}
+
 @media (max-width: 34rem) {
   body { font-size: 1.0625rem; }
   .post-cover { max-width: 100%; }
