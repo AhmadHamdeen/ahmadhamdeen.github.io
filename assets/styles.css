@@ -550,7 +550,7 @@ html[data-theme="dark"] .portrait-ring{--ring-glint:#FFF0C2}
 }
 
 /* creative client marks: local white artwork on alpha, tinted to the theme ink */
-.marquee--logos .logo img.lg-mk{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.marquee--logos .logo img.lg-mk{display:block;width:100%;height:100%;object-fit:contain}
 html[data-theme="light"] .marquee--logos .logo img.lg-mk{filter:brightness(0)}
 
 /* brand mark: a hairline stroke that follows the mark's own outline, and header breathing room on phones */
