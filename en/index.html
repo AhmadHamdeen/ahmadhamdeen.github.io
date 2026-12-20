@@ -773,26 +773,27 @@
             <div class="reviews-block">
         <h3 class="reviews-title">Client reviews</h3>
         <div class="reviews-list" id="reviews-list"></div>
+        <div class="form-wrap">
         <form class="form review-form" id="review-form">
           <h4 class="review-form-title">Send your review</h4>
-          <div class="field">
+          <div class="field field--full">
             <label for="rv-name">Name</label>
             <input id="rv-name" name="name" type="text" autocomplete="name" required>
           </div>
-          <div class="field">
+          <div class="field field--full">
             <label for="rv-role">Role or company (optional)</label>
             <input id="rv-role" name="role" type="text" autocomplete="organization">
           </div>
-          <div class="field field--full">
-            <label>Your rating</label>
-            <div class="radios stars-input">
-              <label><input type="radio" name="rating" value="5" checked> ★★★★★</label>
-              <label><input type="radio" name="rating" value="4"> ★★★★</label>
-              <label><input type="radio" name="rating" value="3"> ★★★</label>
-              <label><input type="radio" name="rating" value="2"> ★★</label>
-              <label><input type="radio" name="rating" value="1"> ★</label>
-            </div>
+          <fieldset class="field field--full stars-field">
+          <legend>Your rating</legend>
+          <div class="stars-input">
+          <label><input type="radio" name="rating" value="5" checked><span>★★★★★</span></label>
+          <label><input type="radio" name="rating" value="4"><span>★★★★</span></label>
+          <label><input type="radio" name="rating" value="3"><span>★★★</span></label>
+          <label><input type="radio" name="rating" value="2"><span>★★</span></label>
+          <label><input type="radio" name="rating" value="1"><span>★</span></label>
           </div>
+        </fieldset>
           <div class="field field--full">
             <label for="rv-text">Review</label>
             <textarea id="rv-text" name="review" rows="4" placeholder="Two lines about working together" required></textarea>
@@ -803,6 +804,7 @@
             <p class="form-note">If WhatsApp is not available, <a class="link" href="mailto:ahmed_hamdeen@hotmail.com">send it by email</a>.</p>
           </div>
         </form>
+        </div>
       </div>
       <script type="application/json" id="reviews-data">[]</script>
       <script data-reviews="render">
@@ -844,7 +846,7 @@
 })();
       </script>
       <div class="cta-row"><a class="btn btn-primary" href="#request-company" data-request>Book a diagnosis session</a>
-      <a class="link" href="https://wa.me/201017577555?text=We%20worked%20together%20-%20I%27d%20like%20to%20send%20a%20review" target="_blank" rel="noopener">Worked with me? Send a review</a></div>
+      </div>
     </div>
   </section>
 
