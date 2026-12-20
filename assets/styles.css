@@ -573,3 +573,11 @@ html[data-theme="light"] .marquee--logos .logo img.lg-mk{filter:brightness(0)}
 .stars-input{flex-wrap:wrap}
 .stars-input label{white-space:nowrap}
 .stars-input input{width:auto;accent-color:var(--gold)}
+
+/* ---------- training strip: continuous marquee (same pattern as the logo rows) ---------- */
+.marquee--train .marquee-track{animation-duration:80s}
+.marquee--train .marquee-group{display:flex;align-items:stretch;gap:14px;padding-inline-end:14px}
+.marquee--train .work-card-link{width:340px;flex:0 0 auto}
+@media (max-width:760px){.marquee--train .work-card-link{width:min(340px,85vw)}}
+html[dir="rtl"] .marquee--train .work-card{direction:rtl}
+html[dir="ltr"] .marquee--train .work-card{direction:ltr}
