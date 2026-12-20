@@ -549,10 +549,10 @@ html[data-theme="dark"] .portrait-ring{--ring-glint:#FFF0C2}
  .marquee--logos-reverse .marquee-track{animation-duration:35.9s}
 }
 
-/* creative client marks: the local artwork's alpha is the mask, filled with the theme ink */
-.marquee--logos .lg-m{display:block;width:100%;height:100%;background:var(--ink);
- -webkit-mask-image:var(--m);-webkit-mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;
- mask-image:var(--m);mask-position:center;mask-size:contain;mask-repeat:no-repeat}
+/* creative client marks: local white artwork on alpha, tinted to the theme ink */
+.marquee--logos .lg-m{display:block;width:100%;height:100%;background-image:var(--m);
+ background-position:center;background-size:contain;background-repeat:no-repeat}
+html[data-theme="light"] .marquee--logos .lg-m{filter:brightness(0)}
 
 /* brand mark: a hairline stroke that follows the mark's own outline, and header breathing room on phones */
 .brand .mark.brand-logo{filter:drop-shadow(0 0 .5px var(--gold)) drop-shadow(0 0 .5px var(--gold))}
