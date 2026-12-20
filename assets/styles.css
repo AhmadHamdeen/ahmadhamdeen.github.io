@@ -488,6 +488,7 @@ html[data-theme="dark"] .marquee--logos .logo--mono img{filter:none}
 /* gold ring: static mask keeps the shape, the conic gradient rotates inside it */
 .portrait-frame{position:relative;display:block}
 .portrait-ring{
+ --ring-glint:#C98F26;
  position:absolute;inset:-2px;border-radius:20px;padding:1.5px;overflow:hidden;pointer-events:none;
  background:var(--line);
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
@@ -495,13 +496,15 @@ html[data-theme="dark"] .marquee--logos .logo--mono img{filter:none}
  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
  mask-composite:exclude;
 }
+html[data-theme="dark"] .portrait-ring{--ring-glint:#FFF0C2}
 .portrait-ring::before{
  content:"";position:absolute;top:50%;left:50%;width:250%;aspect-ratio:1;
  translate:-50% -50%;
  background:conic-gradient(from 0deg,
   rgba(232,177,74,0) 0deg, rgba(232,177,74,0) 195deg,
-  rgba(232,177,74,.30) 250deg, var(--gold) 300deg, var(--gold-hover) 318deg,
-  rgba(232,177,74,0) 352deg, rgba(232,177,74,0) 360deg);
+  rgba(232,177,74,.24) 250deg, var(--gold) 300deg,
+  var(--gold-hover) 312deg, var(--ring-glint) 315deg, var(--ring-glint) 317deg,
+  var(--gold-hover) 321deg, rgba(232,177,74,0) 330deg, rgba(232,177,74,0) 360deg);
  animation:ring-spin 10s linear infinite;
 }
 @keyframes ring-spin{to{rotate:1turn}}
