@@ -557,3 +557,20 @@ html[data-theme="light"] .marquee--logos .lg-m{filter:brightness(0)}
 /* brand mark: a hairline stroke that follows the mark's own outline, and header breathing room on phones */
 .brand .mark.brand-logo{filter:drop-shadow(0 0 .5px var(--gold)) drop-shadow(0 0 .5px var(--gold))}
 @media (max-width:520px){.site-header .nav{padding-inline:10px}}
+
+/* reviews: approved list (renders only when the data block has entries) + submission form */
+.reviews-block{margin-top:28px}
+.reviews-title{font-size:1.05rem;margin:0 0 14px}
+.reviews-list{display:grid;gap:14px}
+.reviews-list:empty{display:none}
+.review-card{margin:0;border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--card)}
+.review-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.review-name{font-weight:700}
+.review-role{color:var(--muted-2);font-size:.85rem}
+.review-stars{color:var(--gold);letter-spacing:3px;font-size:.95rem;margin:6px 0 8px}
+.review-text{margin:0;line-height:1.85}
+.review-form{margin-top:24px;border-top:1px solid var(--line-soft);padding-top:20px}
+.review-form-title{font-size:1rem;margin:0 0 14px}
+.stars-input{flex-wrap:wrap}
+.stars-input label{white-space:nowrap}
+.stars-input input{width:auto;accent-color:var(--gold)}
