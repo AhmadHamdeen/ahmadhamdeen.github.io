@@ -636,3 +636,13 @@ html[data-theme="light"] .aura{--aura-1:rgba(232,177,74,.15);--aura-2:rgba(138,9
 @media (min-width:900px){#services .doors{grid-template-columns:repeat(3,1fr)}}
 .hero-figure--tall{max-width:340px}
 @media (max-width:819px){.hero-figure--tall{max-width:260px}}
+/* ---------- proof strip on service pages ---------- */
+.marquee--proof{margin-top:6px;padding-block:26px}
+.marquee--proof .marquee-group{gap:14px;padding-inline-end:14px;align-items:stretch}
+.marquee--proof .work-card-link{width:340px;flex:0 0 auto;transition:transform .22s ease,box-shadow .22s ease}
+.marquee--proof--wide .work-card-link{width:400px}
+.marquee--proof .work-card{height:100%}
+.marquee--proof .work-card img{height:200px}
+.marquee--proof .work-card-link:hover,.marquee--proof .work-card-link:focus-visible{transform:scale(1.06);position:relative;z-index:5;border-radius:14px;box-shadow:0 16px 34px rgba(8,7,6,.28)}
+.marquee--proof .work-card-link:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.marquee--proof .work-card-link{transition:none}}
