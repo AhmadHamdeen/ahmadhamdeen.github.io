@@ -469,7 +469,7 @@ html[data-theme="dark"] .marquee--logos .logo--plate img.lg-c{display:block}
 .hero>.wrap{position:relative;z-index:1}
 
 /* rising arrows: transform + opacity only, pure CSS, no JS */
-.hero-arrows{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.hero-arrows{display:none}
 .ha{
  position:absolute;left:var(--x,50%);bottom:var(--y,50%);width:1px;height:var(--h,26px);
  background:linear-gradient(to top,rgba(232,177,74,0),var(--gold));
