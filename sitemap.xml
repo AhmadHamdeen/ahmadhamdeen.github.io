@@ -36,4 +36,31 @@
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://ahmadhamdeen.github.io/services/media-buying/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://ahmadhamdeen.github.io/services/training/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://ahmadhamdeen.github.io/services/consulting/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://ahmadhamdeen.github.io/services/en/media-buying/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://ahmadhamdeen.github.io/services/en/training/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://ahmadhamdeen.github.io/services/en/consulting/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+</urlset>
+    <priority>0.6</priority>
+  </url>
 </urlset>
