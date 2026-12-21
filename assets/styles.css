@@ -634,17 +634,5 @@ html[data-theme="light"] .aura{--aura-1:rgba(232,177,74,.15);--aura-2:rgba(138,9
 .door h3{font-size:clamp(1.15rem,3.4vw,1.4rem);margin-bottom:.35em}
 @media (min-width:760px){.door-row{grid-template-columns:1fr 1fr}}
 @media (min-width:900px){#services .doors{grid-template-columns:repeat(3,1fr)}}
-/* ---------- service page imagery ---------- */
-.hero-figure{margin:0;order:-1}
-.hero-figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:18px}
-.hero-figure figcaption{font-size:.78rem;letter-spacing:.06em;color:var(--gold);margin-top:.6rem;text-align:center}
-.proof-grid{display:grid;gap:12px;margin-top:18px}
-.proof-grid .work-card-link{width:auto;display:block}
-.proof-grid .work-card{cursor:default;height:100%}
-.proof-grid .work-card img{height:190px}
-@media (min-width:640px){.proof-grid{grid-template-columns:1fr 1fr}}
-@media (min-width:1000px){.proof-grid{grid-template-columns:repeat(4,1fr)}}
-@media (min-width:1000px){.proof-grid--two{grid-template-columns:1fr 1fr}.proof-grid--two .work-card img{height:300px}}
-.award-figure{margin:22px 0 0;max-width:320px}
-.award-figure img{display:block;width:100%;height:auto;border-radius:12px}
-.award-figure figcaption{font-size:.78rem;color:var(--muted);margin-top:.6rem}
+.hero-figure--tall{max-width:340px}
+@media (max-width:819px){.hero-figure--tall{max-width:260px}}
