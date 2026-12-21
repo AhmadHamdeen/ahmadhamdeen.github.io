@@ -269,7 +269,14 @@
         <h2>قاعات وورش وأونلاين</h2>
         <p class="muted">صور من برامج درّبتها: قاعات، وورش، وحفلات تخرّج، وجلسات أونلاين.</p>
       </div>
-      <div class="proof-grid"><a class="work-card-link" href="/assets/work/train-01.webp" target="_blank" rel="noopener" aria-label="افتح الصورة بحجمها: قاعة تدريب">
+      <div class="marquee marquee--proof" data-marquee-drag aria-label="صور من جلسات التدريب">
+        <div class="marquee-track" style="animation-duration:44s">
+          <div class="marquee-group"><a class="work-card-link" href="/assets/work/train-online.webp" target="_blank" rel="noopener" aria-label="افتح الصورة بحجمها: تدريب أونلاين">
+            <figure class="work-card">
+            <img src="/assets/work/train-online.webp" alt="صورة من جلسة تدريب أونلاين" loading="lazy" width="1280" height="648">
+            <figcaption>تدريب أونلاين</figcaption>
+          </figure>
+          </a><a class="work-card-link" href="/assets/work/train-01.webp" target="_blank" rel="noopener" aria-label="افتح الصورة بحجمها: قاعة تدريب">
             <figure class="work-card">
             <img src="/assets/work/train-01.webp" alt="صورة من قاعة تدريب" loading="lazy" width="900" height="520">
             <figcaption>قاعة تدريب</figcaption>
@@ -290,6 +297,34 @@
             <figcaption>حفل تخرّج · برنامج DEPI</figcaption>
           </figure>
           </a></div>
+          <div class="marquee-group" aria-hidden="true"><a class="work-card-link" href="/assets/work/train-online.webp" target="_blank" rel="noopener" tabindex="-1" aria-label="افتح الصورة بحجمها: تدريب أونلاين">
+            <figure class="work-card">
+            <img src="/assets/work/train-online.webp" alt="صورة من جلسة تدريب أونلاين" loading="lazy" width="1280" height="648">
+            <figcaption>تدريب أونلاين</figcaption>
+          </figure>
+          </a><a class="work-card-link" href="/assets/work/train-01.webp" target="_blank" rel="noopener" tabindex="-1" aria-label="افتح الصورة بحجمها: قاعة تدريب">
+            <figure class="work-card">
+            <img src="/assets/work/train-01.webp" alt="صورة من قاعة تدريب" loading="lazy" width="900" height="520">
+            <figcaption>قاعة تدريب</figcaption>
+          </figure>
+          </a><a class="work-card-link" href="/assets/work/train-04.webp" target="_blank" rel="noopener" tabindex="-1" aria-label="افتح الصورة بحجمها: ورشة عمل">
+            <figure class="work-card">
+            <img src="/assets/work/train-04.webp" alt="صورة من ورشة عمل" loading="lazy" width="900" height="520">
+            <figcaption>ورشة عمل</figcaption>
+          </figure>
+          </a><a class="work-card-link" href="/assets/work/train-05.webp" target="_blank" rel="noopener" tabindex="-1" aria-label="افتح الصورة بحجمها: مجموعة بعد التدريب">
+            <figure class="work-card">
+            <img src="/assets/work/train-05.webp" alt="صورة لمجموعة متدربين بعد الجلسة" loading="lazy" width="900" height="520">
+            <figcaption>مجموعة بعد التدريب</figcaption>
+          </figure>
+          </a><a class="work-card-link" href="/assets/work/train-11.webp" target="_blank" rel="noopener" tabindex="-1" aria-label="افتح الصورة بحجمها: حفل تخرّج · برنامج DEPI">
+            <figure class="work-card">
+            <img src="/assets/work/train-11.webp" alt="صورة من حفل تخرّج برنامج DEPI" loading="lazy" width="900" height="520">
+            <figcaption>حفل تخرّج · برنامج DEPI</figcaption>
+          </figure>
+          </a></div>
+        </div>
+      </div>
       <figure class="award-figure"><img class="img-tall" src="/assets/award.jpg" alt="درع من 365 Leading عن الأداء المتميّز في الدفعة الثالثة من مبادرة روّاد مصر الرقمية" loading="lazy" width="560" height="805"><figcaption>درع 365 Leading · الدفعة الثالثة من روّاد مصر الرقمية</figcaption></figure>
     </div>
   </section>
@@ -458,6 +493,37 @@
   document.addEventListener('click', function(e){ if(!menu.hidden && !menu.contains(e.target) && e.target!==btn && !btn.contains(e.target)) setOpen(false); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !menu.hidden){ setOpen(false); btn.focus(); } });
   window.addEventListener('resize', function(){ if(window.innerWidth>=900 && !menu.hidden) setOpen(false); });
+})();
+</script>
+<script data-marquee-drag="marquee-drag">
+(function(){
+  document.querySelectorAll('.marquee').forEach(function(mq){
+    var track = mq.querySelector('.marquee-track');
+    if(!track) return;
+    var dragging=false, startX=0, startM=0, resumeTimer=null;
+    function resume(){ track.style.animationPlayState='running'; }
+    mq.addEventListener('pointerdown', function(e){
+      dragging=true; mq.classList.add('is-dragging');
+      if(resumeTimer){ clearTimeout(resumeTimer); resumeTimer=null; }
+      track.style.animationPlayState='paused';
+      startX=e.clientX; startM=parseFloat(getComputedStyle(track).marginLeft)||0;
+      try{ mq.setPointerCapture(e.pointerId); }catch(err){}
+      if(e.pointerType!=='touch') e.preventDefault();
+    });
+    mq.addEventListener('pointermove', function(e){
+      if(!dragging) return;
+      track.style.marginLeft = (startM + (e.clientX - startX)) + 'px';
+      if(e.pointerType!=='touch') e.preventDefault();
+    });
+    function endDrag(){
+      if(!dragging) return; dragging=false; mq.classList.remove('is-dragging');
+      if(resumeTimer) clearTimeout(resumeTimer);
+      resumeTimer=setTimeout(resume, 1000);
+    }
+    mq.addEventListener('pointerup', endDrag);
+    mq.addEventListener('pointercancel', endDrag);
+    mq.addEventListener('pointerleave', endDrag);
+  });
 })();
 </script>
 </body>
