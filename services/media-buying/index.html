@@ -269,7 +269,9 @@
         <h2>أرقام من مدير إعلانات ميتا</h2>
         <p class="muted">لقطات من حسابات أديرها، بأسماء الحملات والمنتجات محذوفة. التحويلات منسوبة زي ما ميتا بتحسبها، مش مبيعات مؤكدة.</p>
       </div>
-      <div class="proof-grid"><a class="work-card-link" href="/assets/work/ads-14.webp" target="_blank" rel="noopener" aria-label="افتح الصورة بحجمها: نتيجة الحساب · ٤٠٤ عملية شراء">
+      <div class="marquee marquee--proof" data-marquee-drag aria-label="صور من حسابات إعلانية أديرها">
+        <div class="marquee-track" style="animation-duration:35s">
+          <div class="marquee-group"><a class="work-card-link" href="/assets/work/ads-14.webp" target="_blank" rel="noopener" aria-label="افتح الصورة بحجمها: نتيجة الحساب · ٤٠٤ عملية شراء">
             <figure class="work-card">
             <img src="/assets/work/ads-14.webp" alt="لقطة من مدير إعلانات ميتا: ٤٠٤ عمليات شراء وقيمة تحويلات" loading="lazy" width="900" height="520">
             <figcaption>نتيجة الحساب · ٤٠٤ عملية شراء</figcaption>
@@ -290,6 +292,29 @@
             <figcaption>مقاييس · عربي</figcaption>
           </figure>
           </a></div>
+          <div class="marquee-group" aria-hidden="true"><a class="work-card-link" href="/assets/work/ads-14.webp" target="_blank" rel="noopener" tabindex="-1" aria-label="افتح الصورة بحجمها: نتيجة الحساب · ٤٠٤ عملية شراء">
+            <figure class="work-card">
+            <img src="/assets/work/ads-14.webp" alt="لقطة من مدير إعلانات ميتا: ٤٠٤ عمليات شراء وقيمة تحويلات" loading="lazy" width="900" height="520">
+            <figcaption>نتيجة الحساب · ٤٠٤ عملية شراء</figcaption>
+          </figure>
+          </a><a class="work-card-link" href="/assets/work/ads-03.webp" target="_blank" rel="noopener" tabindex="-1" aria-label="افتح الصورة بحجمها: حملات السويد">
+            <figure class="work-card">
+            <img src="/assets/work/ads-03.webp" alt="لقطة من مدير إعلانات ميتا: حملات السويد" loading="lazy" width="900" height="520">
+            <figcaption>حملات السويد</figcaption>
+          </figure>
+          </a><a class="work-card-link" href="/assets/work/ads-02.webp" target="_blank" rel="noopener" tabindex="-1" aria-label="افتح الصورة بحجمها: حملات نشطة · بريطانيا">
+            <figure class="work-card">
+            <img src="/assets/work/ads-02.webp" alt="لقطة من مدير إعلانات ميتا: حملات نشطة في بريطانيا" loading="lazy" width="900" height="520">
+            <figcaption>حملات نشطة · بريطانيا</figcaption>
+          </figure>
+          </a><a class="work-card-link" href="/assets/work/ads-13.webp" target="_blank" rel="noopener" tabindex="-1" aria-label="افتح الصورة بحجمها: مقاييس · عربي">
+            <figure class="work-card">
+            <img src="/assets/work/ads-13.webp" alt="لقطة من مدير إعلانات ميتا: مقاييس حملة عربية" loading="lazy" width="900" height="520">
+            <figcaption>مقاييس · عربي</figcaption>
+          </figure>
+          </a></div>
+        </div>
+      </div>
     </div>
   </section>
   <section class="section" id="faq">
@@ -457,6 +482,37 @@
   document.addEventListener('click', function(e){ if(!menu.hidden && !menu.contains(e.target) && e.target!==btn && !btn.contains(e.target)) setOpen(false); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !menu.hidden){ setOpen(false); btn.focus(); } });
   window.addEventListener('resize', function(){ if(window.innerWidth>=900 && !menu.hidden) setOpen(false); });
+})();
+</script>
+<script data-marquee-drag="marquee-drag">
+(function(){
+  document.querySelectorAll('.marquee').forEach(function(mq){
+    var track = mq.querySelector('.marquee-track');
+    if(!track) return;
+    var dragging=false, startX=0, startM=0, resumeTimer=null;
+    function resume(){ track.style.animationPlayState='running'; }
+    mq.addEventListener('pointerdown', function(e){
+      dragging=true; mq.classList.add('is-dragging');
+      if(resumeTimer){ clearTimeout(resumeTimer); resumeTimer=null; }
+      track.style.animationPlayState='paused';
+      startX=e.clientX; startM=parseFloat(getComputedStyle(track).marginLeft)||0;
+      try{ mq.setPointerCapture(e.pointerId); }catch(err){}
+      if(e.pointerType!=='touch') e.preventDefault();
+    });
+    mq.addEventListener('pointermove', function(e){
+      if(!dragging) return;
+      track.style.marginLeft = (startM + (e.clientX - startX)) + 'px';
+      if(e.pointerType!=='touch') e.preventDefault();
+    });
+    function endDrag(){
+      if(!dragging) return; dragging=false; mq.classList.remove('is-dragging');
+      if(resumeTimer) clearTimeout(resumeTimer);
+      resumeTimer=setTimeout(resume, 1000);
+    }
+    mq.addEventListener('pointerup', endDrag);
+    mq.addEventListener('pointercancel', endDrag);
+    mq.addEventListener('pointerleave', endDrag);
+  });
 })();
 </script>
 </body>
