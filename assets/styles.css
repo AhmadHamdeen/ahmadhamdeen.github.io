@@ -1212,3 +1212,4 @@ html[data-theme="light"] .aura{--aura-1:rgba(232,177,74,.15);--aura-2:rgba(138,9
 @keyframes aura-drift-b{from{transform:translate3d(0,0,0)}to{transform:translate3d(8vw,-5vh,0)}}
 @keyframes aura-drift-c{from{transform:translate3d(0,0,0)}to{transform:translate3d(-5vw,-7vh,0)}}
 @media (prefers-reduced-motion: reduce){.aura i{animation:none}}
+@media (min-width:900px){#services .doors{grid-template-columns:repeat(3,1fr)}}
