@@ -269,10 +269,17 @@
         <h2>أرقام وقاعات، مش شرائح</h2>
         <p class="muted">مقاييس حملة من حساب أديره، وجلسة عمل على الأرقام في قاعة.</p>
       </div>
-      <div class="proof-grid proof-grid--two"><a class="work-card-link" href="/assets/work/ads-12.webp" target="_blank" rel="noopener" aria-label="افتح الصورة بحجمها: مقاييس حملة من حساب أديره">
+      <div class="marquee marquee--proof marquee--proof--wide" data-marquee-drag aria-label="صور من الشغل">
+        <div class="marquee-track" style="animation-duration:31s">
+          <div class="marquee-group"><a class="work-card-link" href="/assets/work/ads-12.webp" target="_blank" rel="noopener" aria-label="افتح الصورة بحجمها: مقاييس حملة من حساب أديره">
             <figure class="work-card">
             <img src="/assets/work/ads-12.webp" alt="لقطة من مدير إعلانات ميتا: مقاييس حملة" loading="lazy" width="900" height="520">
             <figcaption>مقاييس حملة من حساب أديره</figcaption>
+          </figure>
+          </a><a class="work-card-link" href="/assets/work/ads-01.webp" target="_blank" rel="noopener" aria-label="افتح الصورة بحجمها: حملة تحويلات · بريطانيا">
+            <figure class="work-card">
+            <img src="/assets/work/ads-01.webp" alt="لقطة من مدير إعلانات ميتا: حملة تحويلات في بريطانيا" loading="lazy" width="900" height="520">
+            <figcaption>حملة تحويلات · بريطانيا</figcaption>
           </figure>
           </a><a class="work-card-link" href="/assets/stage.jpg" target="_blank" rel="noopener" aria-label="افتح الصورة بحجمها: جلسة في قاعة">
             <figure class="work-card">
@@ -280,6 +287,24 @@
             <figcaption>جلسة في قاعة — عرض على الشاشة</figcaption>
           </figure>
           </a></div>
+          <div class="marquee-group" aria-hidden="true"><a class="work-card-link" href="/assets/work/ads-12.webp" target="_blank" rel="noopener" tabindex="-1" aria-label="افتح الصورة بحجمها: مقاييس حملة من حساب أديره">
+            <figure class="work-card">
+            <img src="/assets/work/ads-12.webp" alt="لقطة من مدير إعلانات ميتا: مقاييس حملة" loading="lazy" width="900" height="520">
+            <figcaption>مقاييس حملة من حساب أديره</figcaption>
+          </figure>
+          </a><a class="work-card-link" href="/assets/work/ads-01.webp" target="_blank" rel="noopener" tabindex="-1" aria-label="افتح الصورة بحجمها: حملة تحويلات · بريطانيا">
+            <figure class="work-card">
+            <img src="/assets/work/ads-01.webp" alt="لقطة من مدير إعلانات ميتا: حملة تحويلات في بريطانيا" loading="lazy" width="900" height="520">
+            <figcaption>حملة تحويلات · بريطانيا</figcaption>
+          </figure>
+          </a><a class="work-card-link" href="/assets/stage.jpg" target="_blank" rel="noopener" tabindex="-1" aria-label="افتح الصورة بحجمها: جلسة في قاعة">
+            <figure class="work-card">
+            <img src="/assets/stage.jpg" alt="صورة من جلسة تدريب في قاعة مع عرض على الشاشة" loading="lazy" width="1100" height="778">
+            <figcaption>جلسة في قاعة — عرض على الشاشة</figcaption>
+          </figure>
+          </a></div>
+        </div>
+      </div>
     </div>
   </section>
   <section class="section" id="faq">
@@ -447,6 +472,37 @@
   document.addEventListener('click', function(e){ if(!menu.hidden && !menu.contains(e.target) && e.target!==btn && !btn.contains(e.target)) setOpen(false); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !menu.hidden){ setOpen(false); btn.focus(); } });
   window.addEventListener('resize', function(){ if(window.innerWidth>=900 && !menu.hidden) setOpen(false); });
+})();
+</script>
+<script data-marquee-drag="marquee-drag">
+(function(){
+  document.querySelectorAll('.marquee').forEach(function(mq){
+    var track = mq.querySelector('.marquee-track');
+    if(!track) return;
+    var dragging=false, startX=0, startM=0, resumeTimer=null;
+    function resume(){ track.style.animationPlayState='running'; }
+    mq.addEventListener('pointerdown', function(e){
+      dragging=true; mq.classList.add('is-dragging');
+      if(resumeTimer){ clearTimeout(resumeTimer); resumeTimer=null; }
+      track.style.animationPlayState='paused';
+      startX=e.clientX; startM=parseFloat(getComputedStyle(track).marginLeft)||0;
+      try{ mq.setPointerCapture(e.pointerId); }catch(err){}
+      if(e.pointerType!=='touch') e.preventDefault();
+    });
+    mq.addEventListener('pointermove', function(e){
+      if(!dragging) return;
+      track.style.marginLeft = (startM + (e.clientX - startX)) + 'px';
+      if(e.pointerType!=='touch') e.preventDefault();
+    });
+    function endDrag(){
+      if(!dragging) return; dragging=false; mq.classList.remove('is-dragging');
+      if(resumeTimer) clearTimeout(resumeTimer);
+      resumeTimer=setTimeout(resume, 1000);
+    }
+    mq.addEventListener('pointerup', endDrag);
+    mq.addEventListener('pointercancel', endDrag);
+    mq.addEventListener('pointerleave', endDrag);
+  });
 })();
 </script>
 </body>
