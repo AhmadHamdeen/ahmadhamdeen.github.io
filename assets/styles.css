@@ -330,14 +330,14 @@ textarea{min-height:96px;resize:vertical}
 }
 .marquee--logos .logo{width:96px;flex:0 0 96px;aspect-ratio:1/1}
 .marquee--photos .photo{
- width:min(78vw,320px);flex:0 0 auto;
- aspect-ratio:4/3;object-fit:cover;
+ height:min(58vw,240px);width:auto;flex:0 0 auto;
+ object-fit:contain;background:#fff;
  border:1px solid var(--line-soft);border-radius:var(--radius);
 }
 .marquee--photos .marquee-track{animation-duration:60s}
 @media (min-width:760px){
  .marquee--logos .logo{width:120px;flex-basis:120px}
- .marquee--photos .photo{width:340px}
+ .marquee--photos .photo{height:255px}
  .marquee--logos .marquee-track{animation-duration:50s}
  .marquee--photos .marquee-track{animation-duration:70s}
 }
