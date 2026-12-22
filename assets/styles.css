@@ -426,7 +426,7 @@ html[data-theme="dark"] .logo{border-color:transparent}
 /* logo tiles: white marks need a dark chip, coloured tiles keep their own box */
 .marquee--logos .logo{background:none;border:0;border-radius:0;padding:0;overflow:visible;display:grid;place-items:center;
  width:74px;flex:0 0 74px;height:52px;aspect-ratio:auto;opacity:.65;transition:opacity .25s ease}
-.marquee--logos .logo img{max-width:100%;max-height:100%;object-fit:contain}
+.marquee--logos .logo img{display:block;width:auto;height:auto;max-width:90%;max-height:46px;object-fit:contain}
 .marquee--logos .logo:hover,.marquee--logos .logo:focus-within{opacity:1}
 /* every logo carries two files: the brand colour version for the cream
    background and a white mark for the dark one. Both rows show the same
@@ -437,7 +437,7 @@ html[data-theme="dark"] .marquee--logos img.lg-c{display:none}
    cleanly (Labirdo, Atyab, Mazeeq, TADAWI): they keep their own artwork
    in both themes rather than a white blob */
 html[data-theme="dark"] .marquee--logos .logo--plate img.lg-c{display:block}
-@media (min-width:900px){.marquee--logos .logo{width:96px;flex-basis:96px;height:64px}}
+@media (min-width:900px){.marquee--logos .logo{width:96px;flex-basis:96px;height:64px}.marquee--logos .logo img{max-height:57px}}
 
 
 
@@ -550,8 +550,6 @@ html[data-theme="dark"] .portrait-ring{--ring-glint:#FFF0C2}
 }
 
 /* creative client marks: local white artwork on alpha, tinted to the theme ink */
-.marquee--logos .logo img.lg-mk{display:block;width:auto;height:auto;max-width:90%;max-height:46px;object-fit:contain}
-@media (min-width:900px){.marquee--logos .logo img.lg-mk{max-height:57px}}
 html[data-theme="light"] .marquee--logos .logo img.lg-mk{filter:brightness(0)}
 
 /* brand mark: a hairline stroke that follows the mark's own outline, and header breathing room on phones */
