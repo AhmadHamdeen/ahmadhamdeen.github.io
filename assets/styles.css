@@ -1,6 +1,10 @@
 /* Ahmad Hamdeen — homepage prototype v2
  Palette: gold #E8B14A (hover #F5CC7A), dark #080706 / #141110,
  text #F8F2E4, deep gold #8A5E14 */
+/* brand monogram: the AH mark as artwork in the same slot */
+a.brand .mark.brand-logo{-webkit-mask:none;mask:none;border-radius:0;font-size:0;width:57px;height:30px;background:url("brand-mono.png") center/contain no-repeat}
+html[lang="en"] a.brand .mark.brand-logo{width:53px;height:28px}
+@media (max-width:520px){.nav a.brand .mark.brand-logo{width:49px;height:26px}html[lang="en"] .nav a.brand .mark.brand-logo{width:49px;height:26px}}
 
 :root{
  --gold:#E8B14A;
