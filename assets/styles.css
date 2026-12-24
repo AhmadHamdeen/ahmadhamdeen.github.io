@@ -682,3 +682,7 @@ html[data-theme="light"] .aura{--aura-1:rgba(232,177,74,.15);--aura-2:rgba(138,9
  .marquee--logos:not(.marquee--logos-reverse) .marquee-track{animation-duration:calc(var(--mq-dur) * 1.8)}
  .marquee--logos-reverse .marquee-track{animation-duration:calc(var(--mq-dur) * 1.8)}
 }
+
+/* caption above the two client-logo rows */
+.logos-cap{margin:26px 0 12px}
+@media (max-width:759px){.logos-cap{margin:20px 0 10px}}
