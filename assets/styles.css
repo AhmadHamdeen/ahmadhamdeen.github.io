@@ -650,3 +650,35 @@ html[data-theme="light"] .aura{--aura-1:rgba(232,177,74,.15);--aura-2:rgba(138,9
 .marquee--proof .work-card-link:hover,.marquee--proof .work-card-link:focus-visible{transform:scale(1.06);position:relative;z-index:5;border-radius:14px;box-shadow:0 16px 34px rgba(8,7,6,.28)}
 .marquee--proof .work-card-link:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media (prefers-reduced-motion: reduce){.marquee--proof .work-card-link{transition:none}}
+
+/* ---------- training photos: two rows, opposite directions ----------
+   Same pattern as the client-logo rows: two groups per track, the duplicate
+   keeps the loop seamless, and the drag handler in the page pauses the CSS
+   animation while a finger is down. Speeds are tuned in px/s, not seconds,
+   so both rows look the same on a phone and on a desktop. */
+.marquee--photos-reverse{margin-top:10px}
+.marquee--photos-reverse .marquee-track{animation-direction:reverse}
+.marquee--photos .marquee-track{--mq-dur:59s;animation-duration:var(--mq-dur)}
+.marquee--photos-reverse .marquee-track{--mq-dur:62s;animation-duration:var(--mq-dur)}
+@media (min-width:760px){
+ .marquee--photos .marquee-track{--mq-dur:63s}
+ .marquee--photos-reverse .marquee-track{--mq-dur:66s}
+}
+/* logo rows keep the exact speeds they already have on the live page; the
+   variable only exists so the reduced-motion rule can slow them down */
+.marquee--logos:not(.marquee--logos-reverse) .marquee-track{--mq-dur:73.7s;animation-duration:var(--mq-dur)}
+.marquee--logos-reverse .marquee-track{--mq-dur:26.3s;animation-duration:var(--mq-dur)}
+@media (min-width:900px){
+ .marquee--logos:not(.marquee--logos-reverse) .marquee-track{--mq-dur:100.7s}
+ .marquee--logos-reverse .marquee-track{--mq-dur:35.9s}
+}
+/* A phone with "reduce motion" on used to stop the strips completely, which
+   reads as a broken page. They keep moving here, at less than half speed. */
+@media (prefers-reduced-motion: reduce){
+ .marquee{overflow:hidden}
+ .marquee-track{animation-name:marquee-scroll;animation-timing-function:linear;animation-iteration-count:infinite}
+ .marquee--photos .marquee-track{animation-duration:calc(var(--mq-dur) * 1.8)}
+ .marquee--photos-reverse .marquee-track{animation-duration:calc(var(--mq-dur) * 1.8)}
+ .marquee--logos:not(.marquee--logos-reverse) .marquee-track{animation-duration:calc(var(--mq-dur) * 1.8)}
+ .marquee--logos-reverse .marquee-track{animation-duration:calc(var(--mq-dur) * 1.8)}
+}
