@@ -145,7 +145,7 @@ a:hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
 }
 .brand:hover { color: var(--ink); }
 /* brand monogram: the AH mark as artwork, the same file the main site header uses */
-.brand .brand-mark { width: 3.35rem; aspect-ratio: 181 / 96; flex: none; display: block; background: url("../assets/brand-mono.svg") center/contain no-repeat; }
+.brand .brand-mark { width: 3.35rem; aspect-ratio: 181 / 96; flex: none; display: block; background: url("../assets/brand-mono.png") center/contain no-repeat; }
 .brand-mark-main, .brand-mark-accent { display: none; }
 
 .nav {
