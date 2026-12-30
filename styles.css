@@ -554,7 +554,7 @@ html[data-theme="dark"] .portrait-ring{--ring-glint:#FFF0C2}
 html[data-theme="light"] .marquee--logos .logo img.lg-mk{filter:brightness(0)}
 
 /* brand mark: a hairline stroke that follows the mark's own outline, and header breathing room on phones */
-.brand .mark.brand-logo{filter:drop-shadow(0 0 .5px var(--gold)) drop-shadow(0 0 .5px var(--gold))}
+.brand .mark.brand-logo{filter:none} /* logo cleanup: shadow removed (was mushing the mark at 57px) */
 @media (max-width:520px){.site-header .nav{padding-inline:10px}}
 
 /* reviews: approved list (renders only when the data block has entries) + submission form */
