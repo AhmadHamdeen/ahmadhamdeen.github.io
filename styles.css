@@ -92,7 +92,7 @@ a{color:var(--gold)}
 }
 /* brand monogram: the AH mark as artwork, the same file the site header uses */
 .brand .mark.brand-logo{
- background:url("assets/brand-mono.png") center/contain no-repeat;
+ background:url("assets/brand-mono.svg") center/contain no-repeat;
  border-radius:0;font-size:0;width:57px;height:30px;
 }
 .nav-links{display:none;gap:1.15rem;align-items:center}
