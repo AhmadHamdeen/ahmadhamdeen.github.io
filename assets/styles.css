@@ -681,3 +681,30 @@ html[data-theme="light"] .aura{--aura-1:rgba(232,177,74,.15);--aura-2:rgba(138,9
 /* caption above the two client-logo rows */
 .logos-cap{margin:26px 0 12px}
 @media (max-width:759px){.logos-cap{margin:20px 0 10px}}
+
+/* ---------- LinkedIn reviews (proof block) ---------- */
+.lip{margin-top:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card-2);padding:18px}
+.lip-head h3{margin:0 0 .25em}
+.lip-head p{margin:0 0 14px}
+.lip-top{display:grid;gap:14px}
+@media (min-width:760px){.lip-top{grid-template-columns:auto 1fr auto;align-items:center;gap:24px}}
+.lip-score{display:flex;align-items:center;gap:12px}
+.lip-num{font-size:clamp(2rem,7vw,2.5rem);line-height:1;font-weight:700;color:var(--gold)}
+.lip-score-meta{display:block}
+.lip-stars{display:block;color:var(--gold);font-size:.95rem;letter-spacing:.16em;line-height:1.1}
+.lip-count{display:block;font-size:.8rem;color:var(--muted)}
+.lip-break{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:0 18px;font-size:.85rem;color:var(--muted)}
+@media (min-width:520px){.lip-break{grid-template-columns:1fr 1fr}}
+.lip-break li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line-soft)}
+.lip-break b{color:var(--gold);font-weight:700}
+.lip-response{margin:0;font-size:.85rem;color:var(--muted)}
+.lip-quotes{display:grid;gap:12px;margin-top:16px}
+@media (min-width:760px){.lip-quotes{grid-template-columns:repeat(3,1fr)}}
+.lip-quote{display:flex;flex-direction:column;margin:0}
+.lip-quote blockquote{direction:ltr;text-align:left;font-family:'Newsreader',Georgia,serif;font-size:.95rem;line-height:1.65;color:var(--ink);margin:0 0 .9em;unicode-bidi:isolate}
+html[lang="en"] .lip-quote blockquote{font-size:.98rem}
+.lip-meta{margin-top:auto;font-size:.78rem;line-height:1.5;color:var(--muted)}
+.lip-meta b{display:block;font-size:.9rem;color:var(--ink);margin-bottom:1px}
+.lip-role{display:block}
+.lip-svc{display:block;color:var(--gold)}
+.lip-link{display:inline-block;margin-top:16px;font-size:.9rem}
